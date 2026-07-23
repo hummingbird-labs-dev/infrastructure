@@ -1,0 +1,13 @@
+variable "vmid" { type = number }
+variable "name" { type = string }
+variable "target_node" { type = string }
+variable "clone_source" { type = string }
+variable "ip_address" { type = string }
+variable "gateway" { type = string }
+variable "memory" { type = number }
+variable "cpu_cores" { type = number }
+variable "cpu_sockets" { type = number }
+variable "network_bridge" { type = string }
+variable "storage" { type = string }
+variable "disk_size" { type = string }
+variable "ssh_public_key" { type = string }

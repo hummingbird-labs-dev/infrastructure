@@ -1,0 +1,33 @@
+.vscode/
+
+# Terraform working directories and local state
+**/.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+*.tfplan
+*tfplan
+*.tfvars
+*.terraform.lock.hcl
+
+# Terraform runtime inputs
+*.tfvars
+*.tfvars.json
+*.auto.tfvars
+*.auto.tfvars.json
+!*.tfvars.example
+!*.tfvars.json.example
+
+# Terraform override and CLI configuration files
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+
+# Local environment files
+.env
+.env.*
+!.env.example

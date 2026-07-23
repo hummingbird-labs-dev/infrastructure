@@ -1,0 +1,32 @@
+# Copy this file to terraform.tfvars and replace placeholders locally.
+proxmox_api_url          = "https://proxmox.example.internal:8006/api2/json"
+proxmox_api_token_id     = "terraform@pam!token-name"
+proxmox_api_token_secret = "replace-with-a-proxmox-api-token-secret"
+ssh_pub_key              = "ssh-ed25519 AAAA... operator@example"
+lxc_container_password   = "replace-with-a-unique-password"
+proxmox_target_node      = "<proxmox-node-name>"
+lan_gateway              = "<gateway-ip-address>"
+network_bridge           = "<proxmox-network-bridge>"
+proxmox_storage          = "<proxmox-storage-name>"
+proxmox_tls_insecure     = false
+
+lxc_ip_addresses = {
+  caddy1              = "<ip-address>/<prefix-length>"
+  github-runner1      = "<ip-address>/<prefix-length>"
+  github-runner2      = "<ip-address>/<prefix-length>"
+  monitoring1         = "<ip-address>/<prefix-length>"
+  container-registry1 = "<ip-address>/<prefix-length>"
+}
+
+lxc_os_templates = {
+  ubuntu = "<proxmox-lxc-template>"
+}
+
+cloud_init_vm_ip_addresses = {
+  k8s-master = "<ip-address>/<prefix-length>"
+  k8s-node-1 = "<ip-address>/<prefix-length>"
+  k8s-node-2 = "<ip-address>/<prefix-length>"
+  k8s-node-3 = "<ip-address>/<prefix-length>"
+}
+
+cloud_init_vm_clone_source = "<proxmox-cloud-init-template>"
