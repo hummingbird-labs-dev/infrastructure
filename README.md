@@ -32,7 +32,7 @@ terraform -chdir=environments/homelab plan
 terraform -chdir=environments/homelab apply
 ```
 
-The module refactor uses `moved` blocks to preserve existing resource identities. Review the plan: it should show moves, not replacement of running resources.
+Always review the plan before applying: it must not replace running resources.
 
 ## Destroying infrastructure
 
@@ -42,7 +42,7 @@ Destroy all resources managed by the homelab environment:
 terraform -chdir=environments/homelab destroy
 ```
 
-Destroy a specific resource by targeting its module instance. For example, to destroy only the Home Assistant Edge container:
+Destroy a specific resource by targeting its module instance. For example, to destroy only the external edge container:
 
 ```sh
 terraform -chdir=environments/homelab destroy -target='module.lxc["external-edge"]'

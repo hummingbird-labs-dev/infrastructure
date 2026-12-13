@@ -6,10 +6,8 @@
 *.tfstate.*
 crash.log
 crash.*.log
-*.tfplan
 *tfplan
-*.tfvars
-*.terraform.lock.hcl
+.terraform.lock.hcl
 
 # Terraform runtime inputs
 *.tfvars

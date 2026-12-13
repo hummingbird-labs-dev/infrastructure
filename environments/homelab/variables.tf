@@ -1,24 +1,29 @@
 variable "proxmox_api_url" {
-  type = string
+  description = "Proxmox API endpoint URL."
+  type        = string
 }
 
 variable "proxmox_api_token_id" {
-  type      = string
-  sensitive = true
+  description = "Proxmox API token ID."
+  type        = string
+  sensitive   = true
 }
 
 variable "proxmox_api_token_secret" {
-  type      = string
-  sensitive = true
+  description = "Proxmox API token secret."
+  type        = string
+  sensitive   = true
 }
 
 variable "ssh_pub_key" {
-  type = string
+  description = "SSH public key injected into containers and virtual machines."
+  type        = string
 }
 
 variable "lxc_container_password" {
-  type      = string
-  sensitive = true
+  description = "Initial root password for LXC containers."
+  type        = string
+  sensitive   = true
 }
 
 variable "lxc_ip_addresses" {
