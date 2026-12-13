@@ -12,12 +12,6 @@ locals {
       rootfs_size     = "2G"
       nesting_enabled = false
     }
-    monitoring1 = {
-      vmid            = 103
-      memory          = 512
-      rootfs_size     = "16G"
-      nesting_enabled = false
-    }
   }
 
   kubernetes_nodes = {
