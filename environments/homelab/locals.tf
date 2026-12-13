@@ -6,7 +6,7 @@ locals {
 
   lxc_containers = {
     home-assistant-edge = {
-      vmid       = 2001, hostname = "home-assistant-edge", ip_address = var.lxc_ip_addresses["home-assistant-edge"]
+      vmid       = 201, hostname = "home-assistant-edge", ip_address = var.lxc_ip_addresses["home-assistant-edge"]
       ostemplate = var.lxc_os_templates["ubuntu"], memory = 512, rootfs_size = "2G", nesting_enabled = false
     }
     github-runner1 = {
