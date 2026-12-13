@@ -18,12 +18,6 @@ locals {
       rootfs_size     = "16G"
       nesting_enabled = false
     }
-    container-registry1 = {
-      vmid            = 104
-      memory          = 512
-      rootfs_size     = "64G"
-      nesting_enabled = true
-    }
   }
 
   kubernetes_nodes = {
