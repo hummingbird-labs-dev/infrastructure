@@ -5,24 +5,24 @@ locals {
   storage        = var.proxmox_storage
 
   lxc_containers = {
-    caddy1 = {
-      vmid = 100, hostname = "caddy1", ip_address = var.lxc_ip_addresses["caddy1"]
+    home-assistant-edge = {
+      vmid       = 2001, hostname = "home-assistant-edge", ip_address = var.lxc_ip_addresses["home-assistant-edge"]
       ostemplate = var.lxc_os_templates["ubuntu"], memory = 512, rootfs_size = "2G", nesting_enabled = false
     }
     github-runner1 = {
-      vmid = 101, hostname = "github-runner1", ip_address = var.lxc_ip_addresses["github-runner1"]
+      vmid       = 101, hostname = "github-runner1", ip_address = var.lxc_ip_addresses["github-runner1"]
       ostemplate = var.lxc_os_templates["ubuntu"], memory = 512, rootfs_size = "4G", nesting_enabled = false
     }
     github-runner2 = {
-      vmid = 102, hostname = "github-runner2", ip_address = var.lxc_ip_addresses["github-runner2"]
+      vmid       = 102, hostname = "github-runner2", ip_address = var.lxc_ip_addresses["github-runner2"]
       ostemplate = var.lxc_os_templates["ubuntu"], memory = 512, rootfs_size = "4G", nesting_enabled = false
     }
     monitoring1 = {
-      vmid = 103, hostname = "monitoring1", ip_address = var.lxc_ip_addresses["monitoring1"]
+      vmid       = 103, hostname = "monitoring1", ip_address = var.lxc_ip_addresses["monitoring1"]
       ostemplate = var.lxc_os_templates["ubuntu"], memory = 512, rootfs_size = "16G", nesting_enabled = false
     }
     container-registry1 = {
-      vmid = 104, hostname = "container-registry1", ip_address = var.lxc_ip_addresses["container-registry1"]
+      vmid       = 104, hostname = "container-registry1", ip_address = var.lxc_ip_addresses["container-registry1"]
       ostemplate = var.lxc_os_templates["ubuntu"], memory = 512, rootfs_size = "64G", nesting_enabled = true
     }
   }
