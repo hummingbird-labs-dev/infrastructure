@@ -5,8 +5,8 @@ locals {
   storage        = var.proxmox_storage
 
   lxc_containers = {
-    home-assistant-edge = {
-      vmid       = 201, hostname = "home-assistant-edge", ip_address = var.lxc_ip_addresses["home-assistant-edge"]
+    external-edge = {
+      vmid       = 100, hostname = "external-edge", ip_address = var.lxc_ip_addresses["external-edge"]
       ostemplate = var.lxc_os_templates["ubuntu"], memory = 512, rootfs_size = "2G", nesting_enabled = false
     }
     github-runner1 = {

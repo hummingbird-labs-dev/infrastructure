@@ -11,7 +11,7 @@ proxmox_storage          = "<proxmox-storage-name>"
 proxmox_tls_insecure     = false
 
 lxc_ip_addresses = {
-  home-assistant-edge = "<ip-address>/<prefix-length>"
+  external-edge = "<ip-address>/<prefix-length>"
   github-runner1      = "<ip-address>/<prefix-length>"
   github-runner2      = "<ip-address>/<prefix-length>"
   monitoring1         = "<ip-address>/<prefix-length>"

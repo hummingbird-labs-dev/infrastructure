@@ -45,7 +45,7 @@ terraform -chdir=environments/homelab destroy
 Destroy a specific resource by targeting its module instance. For example, to destroy only the Home Assistant Edge container:
 
 ```sh
-terraform -chdir=environments/homelab destroy -target='module.lxc["home-assistant-edge"]'
+terraform -chdir=environments/homelab destroy -target='module.lxc["external-edge"]'
 ```
 
 To destroy a Kubernetes node, target its corresponding module instance:
