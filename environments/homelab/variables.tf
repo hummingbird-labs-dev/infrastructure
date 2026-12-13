@@ -47,7 +47,7 @@ variable "cloud_init_vm_clone_source" {
 }
 
 variable "proxmox_target_node" {
-  description = "Proxmox node on which to provision resources."
+  description = "Default Proxmox node for resources that do not set their own proxmox_node (see locals.tf)."
   type        = string
 }
 

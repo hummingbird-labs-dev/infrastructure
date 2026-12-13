@@ -19,5 +19,8 @@ locals {
     k8s-node-1 = { vmid = 121 }
     k8s-node-2 = { vmid = 122 }
     k8s-node-3 = { vmid = 123 }
+    k8s-node-4 = { vmid = 124, proxmox_node = "proxmox2" }
+    k8s-node-5 = { vmid = 125, proxmox_node = "proxmox2" }
+    k8s-node-6 = { vmid = 126, proxmox_node = "proxmox2" }
   }
 }

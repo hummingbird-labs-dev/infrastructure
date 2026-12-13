@@ -23,7 +23,7 @@ module "cloud_init_vm" {
 
   vmid           = each.value.vmid
   name           = each.key
-  target_node    = var.proxmox_target_node
+  target_node    = lookup(each.value, "proxmox_node", var.proxmox_target_node)
   clone_source   = var.cloud_init_vm_clone_source
   ip_address     = var.cloud_init_vm_ip_addresses[each.key]
   gateway        = var.lan_gateway
