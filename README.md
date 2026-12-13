@@ -29,14 +29,14 @@ Set the local values without committing `terraform.tfvars`, state files, private
 Proxmox hosts `proxmox1` and `proxmox2` form one cluster (`hummingbird`) that shares a single API endpoint and API token. `proxmox_target_node` is the default placement for every resource. A Kubernetes node in `locals.tf` can override it with a per-VM `proxmox_node` attribute:
 
 ```hcl
-k8s-node-4 = { vmid = 124, proxmox_node = "proxmox2" }
+k8s-node-4 = { vmid = 124, proxmox_node = "proxmox2", clone_source = "ubuntu-cloud-p2" }
 ```
 
 Nodes without the attribute stay on `proxmox_target_node`, so existing VMs are unaffected. VMIDs and IP addresses are cluster-wide and must be unique.
 
 Current placement: `k8s-master` and `k8s-node-1` to `k8s-node-3` run on `proxmox1`; `k8s-node-4` to `k8s-node-6` (VMIDs 124-126) run on `proxmox2`.
 
-Storage (`local-lvm`) and the cloud-init template are node-local. Cloning to a node other than the template's node performs a cross-node full clone; if that fails, create the `cloud_init_vm_clone_source` template on the target node first and make sure `proxmox_storage` exists there.
+Storage (`local-lvm`) is node-local, and Proxmox cannot clone a template that uses local storage to another node. Each node therefore needs its own copy of the cloud-init template, and VMs set a per-VM `clone_source` naming the template on their node (defaults to `cloud_init_vm_clone_source`). Template names resolve cluster-wide, so each node's copy needs a distinct name and VMID: `ubuntu-cloud` (VMID 9000) lives on `proxmox1` and `ubuntu-cloud-p2` (VMID 9001) on `proxmox2`.
 
 ## Using Terraform
 

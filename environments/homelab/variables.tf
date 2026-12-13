@@ -42,7 +42,7 @@ variable "cloud_init_vm_ip_addresses" {
 }
 
 variable "cloud_init_vm_clone_source" {
-  description = "Proxmox cloud-init template used as the source for virtual machines."
+  description = "Default Proxmox cloud-init template for virtual machines that do not set their own clone_source (see locals.tf)."
   type        = string
 }
 
