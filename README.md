@@ -38,6 +38,10 @@ Current placement: `k8s-master` and `k8s-node-1` to `k8s-node-3` run on `proxmox
 
 Storage (`local-lvm`) is node-local, and Proxmox cannot clone a template that uses local storage to another node. Each node therefore needs its own copy of the cloud-init template, and VMs set a per-VM `clone_source` naming the template on their node (defaults to `cloud_init_vm_clone_source`). Template names resolve cluster-wide, so each node's copy needs a distinct name and VMID: `ubuntu-cloud` (VMID 9000) lives on `proxmox1` and `ubuntu-cloud-p2` (VMID 9001) on `proxmox2`.
 
+## Services outside the cluster
+
+Infisical (VMID 105) and the container registry (VMID 106) run in LXC containers, not in Kubernetes. See [`docs/lxc-services.md`](docs/lxc-services.md) for the layout, the cutover runbook and the risks.
+
 ## Using Terraform
 
 ```sh

@@ -13,7 +13,8 @@ proxmox_tls_insecure     = false
 lxc_ip_addresses = {
   external-edge       = "<ip-address>/<prefix-length>"
   internal-edge       = "<ip-address>/<prefix-length>"
-  monitoring1         = "<ip-address>/<prefix-length>"
+  infisical           = "<ip-address>/<prefix-length>"
+  registry            = "<ip-address>/<prefix-length>"
 }
 
 lxc_os_templates = {

@@ -12,6 +12,28 @@ locals {
       rootfs_size     = "2G"
       nesting_enabled = false
     }
+    # Platform services that must not depend on the Kubernetes cluster (see docs/lxc-services.md).
+    # Both run Docker Compose, which needs nesting and keyctl in an unprivileged container.
+    # VMIDs 102-104 are skipped: retired containers (for example the old registry, 104) may
+    # still exist, stopped, on the Proxmox host.
+    infisical = {
+      vmid            = 105
+      memory          = 4096
+      cores           = 2
+      rootfs_size     = "16G"
+      nesting_enabled = true
+      keyctl_enabled  = true
+      description     = "Infisical secrets manager (Docker Compose). Managed by Terraform."
+    }
+    registry = {
+      vmid            = 106
+      memory          = 1024
+      cores           = 1
+      rootfs_size     = "40G"
+      nesting_enabled = true
+      keyctl_enabled  = true
+      description     = "Private container and Helm OCI registry (Docker Compose). Managed by Terraform."
+    }
   }
 
   kubernetes_nodes = {

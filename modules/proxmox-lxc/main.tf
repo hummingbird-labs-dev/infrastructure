@@ -5,6 +5,8 @@ resource "proxmox_lxc" "this" {
   ostemplate   = var.ostemplate
   password     = var.initial_password
   memory       = var.memory
+  cores        = var.cores
+  description  = var.description
   unprivileged = true
   onboot       = true
   start        = true
@@ -22,9 +24,10 @@ resource "proxmox_lxc" "this" {
   }
 
   dynamic "features" {
-    for_each = var.nesting_enabled ? [true] : []
+    for_each = var.nesting_enabled || var.keyctl_enabled ? [true] : []
     content {
-      nesting = true
+      nesting = var.nesting_enabled
+      keyctl  = var.keyctl_enabled
     }
   }
 

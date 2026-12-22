@@ -14,6 +14,9 @@ module "lxc" {
   storage          = var.proxmox_storage
   rootfs_size      = each.value.rootfs_size
   nesting_enabled  = each.value.nesting_enabled
+  keyctl_enabled   = lookup(each.value, "keyctl_enabled", false)
+  cores            = lookup(each.value, "cores", null)
+  description      = lookup(each.value, "description", null)
   ssh_public_key   = var.ssh_pub_key
 }
 

@@ -64,3 +64,21 @@ variable "ssh_public_key" {
   description = "SSH public key injected for root."
   type        = string
 }
+
+variable "keyctl_enabled" {
+  description = "Whether to enable the keyctl feature. Docker needs it, together with nesting, inside an unprivileged container."
+  type        = bool
+  default     = false
+}
+
+variable "cores" {
+  description = "Number of CPU cores. Null leaves the provider default untouched."
+  type        = number
+  default     = null
+}
+
+variable "description" {
+  description = "Free-text description shown in the Proxmox UI. Null leaves it untouched."
+  type        = string
+  default     = null
+}
