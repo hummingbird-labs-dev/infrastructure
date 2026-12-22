@@ -5,17 +5,17 @@ Kubernetes cluster.
 
 | Service   | VMID | Hostname                | LXC sizing           | Listens on (LAN)  | Public name                |
 | --------- | ---- | ----------------------- | -------------------- | ----------------- | -------------------------- |
-| infisical | 105  | `infisical`             | 2 cores, 4 GiB, 16 G | `<ip>:8080` HTTP  | `infisical.<lan_domain>`   |
-| registry  | 106  | `registry`              | 1 core, 1 GiB, 40 G  | `<ip>:5000` HTTP  | `registry.<lan_domain>`    |
+| infisical | 102  | `infisical`             | 2 cores, 4 GiB, 16 G | `<ip>:8080` HTTP  | `infisical.<lan_domain>`   |
+| registry  | 103  | `registry`              | 1 core, 1 GiB, 40 G  | `<ip>:5000` HTTP  | `registry.<lan_domain>`    |
 
-VMIDs 102-104 are skipped on purpose: retired containers (the old registry was 104) may still
-exist, stopped, on the host. Check `pct list` and pick other IDs if 105/106 are taken.
+The VMID matches the last octet of the IP. Retired containers (the old registry was 104) may still exist,
+stopped, on the host: check `pct list` that 102 and 103 are free.
 
 ## Docker feature flags
 
 Proxmox only lets `root@pam` set LXC feature flags other than `nesting`, and Terraform uses an API token, so
 Terraform creates both containers with `nesting=1` only. If Docker fails to start containers, run on the
-Proxmox host as root: `pct set 105 --features nesting=1,keyctl=1` (and `106`), then restart the container.
+Proxmox host as root: `pct set 102 --features nesting=1,keyctl=1` (and `103`), then restart the container.
 `features` is in `ignore_changes` so this does not show up as drift.
 
 ## Layout

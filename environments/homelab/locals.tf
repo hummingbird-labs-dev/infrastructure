@@ -14,10 +14,10 @@ locals {
     }
     # Platform services that must not depend on the Kubernetes cluster (see docs/lxc-services.md).
     # Both run Docker Compose, which needs nesting (and usually keyctl, which only root@pam can set: see docs/lxc-services.md).
-    # VMIDs 102-104 are skipped: retired containers (for example the old registry, 104) may
-    # still exist, stopped, on the Proxmox host.
+    # VMID matches the last octet of the IP (102 -> 10.10.1.102). The retired registry was
+    # 104; if an old stopped container still holds 102 or 103, remove it first.
     infisical = {
-      vmid            = 105
+      vmid            = 102
       memory          = 4096
       cores           = 2
       rootfs_size     = "16G"
@@ -26,7 +26,7 @@ locals {
       description     = "Infisical secrets manager (Docker Compose). Managed by Terraform."
     }
     registry = {
-      vmid            = 106
+      vmid            = 103
       memory          = 1024
       cores           = 1
       rootfs_size     = "40G"

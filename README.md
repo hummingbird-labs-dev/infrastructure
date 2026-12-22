@@ -40,7 +40,7 @@ Storage (`local-lvm`) is node-local, and Proxmox cannot clone a template that us
 
 ## Services outside the cluster
 
-Infisical (VMID 105) and the container registry (VMID 106) run in LXC containers, not in Kubernetes. See [`docs/lxc-services.md`](docs/lxc-services.md) for the layout, the cutover runbook and the risks.
+Infisical (VMID 102) and the container registry (VMID 103) run in LXC containers, not in Kubernetes. See [`docs/lxc-services.md`](docs/lxc-services.md) for the layout, the cutover runbook and the risks.
 
 ## Using Terraform
 
