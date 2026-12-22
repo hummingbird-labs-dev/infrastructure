@@ -96,8 +96,8 @@ PR, since the in-cluster services are still running. After step 7, redeploy them
 
 - **Single point of failure.** Both services now depend on one Proxmox node (`proxmox1`): if it goes down,
   secrets sync and image pulls stop. Existing pods keep running, but a rescheduled pod cannot pull its image
-  and the operator cannot refresh secrets. Place the registry on `proxmox2` (set `proxmox_node` support in the
-  module, or move it after creation) to split them.
+  and the operator cannot refresh secrets. Placing the registry on `proxmox2` would split them (the LXC
+  module call needs a per-container `proxmox_node`, as the k8s VMs have).
 - **Edge dependency.** Both are reached through `internal-edge`; if Caddy is down, so are they. Use the direct
   `http://<ip>` addresses for break-glass access (and for the runner, above).
 - **Secrets bootstrap.** The LXC secrets live in `.env`/Vault, not Infisical. Losing `ENCRYPTION_KEY` loses the
