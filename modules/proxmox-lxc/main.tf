@@ -32,4 +32,10 @@ resource "proxmox_lxc" "this" {
   }
 
   ssh_public_keys = var.ssh_public_key
+
+  lifecycle {
+    # keyctl can only be set by root@pam, not by the API token Terraform uses; it is applied
+    # by hand with `pct set <vmid> --features nesting=1,keyctl=1` and must not show as drift.
+    ignore_changes = [features]
+  }
 }

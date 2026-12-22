@@ -11,6 +11,13 @@ Kubernetes cluster.
 VMIDs 102-104 are skipped on purpose: retired containers (the old registry was 104) may still
 exist, stopped, on the host. Check `pct list` and pick other IDs if 105/106 are taken.
 
+## Docker feature flags
+
+Proxmox only lets `root@pam` set LXC feature flags other than `nesting`, and Terraform uses an API token, so
+Terraform creates both containers with `nesting=1` only. If Docker fails to start containers, run on the
+Proxmox host as root: `pct set 105 --features nesting=1,keyctl=1` (and `106`), then restart the container.
+`features` is in `ignore_changes` so this does not show up as drift.
+
 ## Layout
 
 | Concern             | Where                                                                                       |
