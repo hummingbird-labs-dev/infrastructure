@@ -15,6 +15,7 @@ lxc_ip_addresses = {
   internal-edge       = "<ip-address>/<prefix-length>"
   infisical           = "<ip-address>/<prefix-length>"
   registry            = "<ip-address>/<prefix-length>"
+  devbox              = "<ip-address>/<prefix-length>"
 }
 
 lxc_os_templates = {

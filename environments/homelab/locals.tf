@@ -34,6 +34,16 @@ locals {
       keyctl_enabled  = false # root@pam only; see docs/lxc-services.md
       description     = "Private container and Helm OCI registry (Docker Compose). Managed by Terraform."
     }
+    # Developer workstation outside the Kubernetes cluster (replaces the in-cluster devbox).
+    # VMID 104 was the retired registry; check `pct list` that it is free before applying.
+    devbox = {
+      vmid            = 104
+      memory          = 8192
+      cores           = 4
+      rootfs_size     = "40G"
+      nesting_enabled = true
+      description     = "Developer workstation (Claude Code, kubectl, gh). Managed by Terraform."
+    }
   }
 
   kubernetes_nodes = {
